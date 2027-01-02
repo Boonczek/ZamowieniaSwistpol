@@ -46,9 +46,10 @@ Nie commituj plików `.env` ani kluczy. Na Vercel ustaw te same zmienne w ustawi
 
 1. W Supabase otwórz **SQL Editor** i uruchom migrację [`supabase/migrations/20270102000000_init_profiles_warehouse.sql`](supabase/migrations/20270102000000_init_profiles_warehouse.sql).
 2. Następnie uruchom rozszerzenie hali [`supabase/migrations/20270102010000_floor_orders_stock.sql`](supabase/migrations/20270102010000_floor_orders_stock.sql). Ta migracja tylko dodaje kolumny, indeksy i funkcje. Nie usuwa danych.
-3. W **Authentication → Providers → Email** wyłącz publiczną rejestrację (`Enable Sign Up` / `Allow new users to sign up`).
+3. Uruchom poprawkę odczytu profilu [`supabase/migrations/20270102130000_fix_profiles_rls_grants.sql`](supabase/migrations/20270102130000_fix_profiles_rls_grants.sql). Nadaje `GRANT` roli `authenticated`, prostuje RLS i dodaje `get_my_profile()`. Nie usuwa danych.
+4. W **Authentication → Providers → Email** wyłącz publiczną rejestrację (`Enable Sign Up` / `Allow new users to sign up`).
 
-Jeśli pierwsza migracja już działa na produkcji, wystarczy wkleić drugi plik SQL.
+Jeśli wcześniejsze migracje już działają na produkcji, wklej tylko brakujące pliki SQL, w tym poprawkę profilu.
 
 ## Krótki przewodnik kierownika
 

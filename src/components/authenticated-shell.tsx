@@ -22,8 +22,9 @@ export async function AuthenticatedShell({
           <section className="w-full max-w-lg rounded-lg border-2 border-line bg-surface p-6 shadow-[6px_6px_0_0_#111111]">
             <h1 className="text-3xl font-black">Brak profilu</h1>
             <p className="mt-3 text-lg font-medium text-muted">
-              Konto {session.email} jest zalogowane, ale nie ma przypisanej roli w
-              tabeli profiles. Poproś kierownika o uzupełnienie profilu.
+              {session.profileError
+                ? session.profileError
+                : `Konto ${session.email} jest zalogowane, ale nie ma przypisanej roli w tabeli profiles. Poproś kierownika o uzupełnienie profilu.`}
             </p>
             <div className="mt-6">
               <LogoutButton />

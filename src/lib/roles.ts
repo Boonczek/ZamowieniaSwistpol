@@ -7,8 +7,20 @@ export type Profile = {
   role: UserRole;
 };
 
+export function normalizeUserRole(value: unknown): UserRole | null {
+  const role = String(value ?? "")
+    .trim()
+    .toLowerCase();
+
+  if (role === "manager" || role === "worker") {
+    return role;
+  }
+
+  return null;
+}
+
 export function isUserRole(value: string): value is UserRole {
-  return value === "manager" || value === "worker";
+  return normalizeUserRole(value) !== null;
 }
 
 export function roleLabel(role: UserRole): string {

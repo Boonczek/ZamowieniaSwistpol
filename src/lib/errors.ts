@@ -45,9 +45,14 @@ export function polishError(error: unknown, fallback: string): string {
   if (
     normalized.includes("could not find the function") ||
     normalized.includes("mark_order_in_progress") ||
-    normalized.includes("complete_order")
+    normalized.includes("complete_order") ||
+    normalized.includes("get_my_profile")
   ) {
     return "Brakuje funkcji w bazie. Uruchom migrację SQL w Supabase.";
+  }
+
+  if (normalized.includes("infinite recursion")) {
+    return "Polityka RLS tabeli profiles jest zapętlona. Uruchom poprawkę SQL.";
   }
 
   if (normalized.includes("nie wszystkie pozycje")) {
