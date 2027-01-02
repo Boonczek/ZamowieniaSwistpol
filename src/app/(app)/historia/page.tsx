@@ -1,7 +1,7 @@
-import { ScrollText } from "lucide-react";
-import { EmptyState } from "@/components/empty-state";
+import { HistoryBoard } from "@/components/history-board";
 import { RoleNotice } from "@/components/role-notice";
 import { requireSessionProfile } from "@/lib/auth";
+import { loadHistory } from "@/lib/data";
 
 export default async function HistoryPage() {
   const session = await requireSessionProfile();
@@ -10,19 +10,17 @@ export default async function HistoryPage() {
     return null;
   }
 
+  const history = await loadHistory();
+
   return (
     <>
       <h1 className="mb-4 text-3xl font-black">Historia zmian</h1>
       <RoleNotice
         role={session.profile.role}
-        managerText="Zobaczysz tu zmiany zamówień i stanów magazynowych."
-        workerText="Zobaczysz tu zmiany zamówień i stanów magazynowych."
+        managerText="Filtrujesz zamówienia i magazyn oraz szukasz po osobie albo wymiarze."
+        workerText="Filtrujesz zamówienia i magazyn oraz szukasz po osobie albo wymiarze."
       />
-      <EmptyState
-        icon={ScrollText}
-        title="Brak wpisów w historii zmian"
-        description="Historia pojawi się tutaj, gdy zaczną się zmiany zamówień i stanów magazynowych."
-      />
+      <HistoryBoard entries={history.data} loadError={history.error} />
     </>
   );
 }

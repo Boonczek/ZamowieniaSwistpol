@@ -48,3 +48,32 @@ body {
   outline: 3px solid #111111;
   outline-offset: 3px;
 }
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .no-print,
+  header,
+  nav {
+    display: none !important;
+  }
+
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+
+  .print-mode .order-card {
+    display: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-mode .order-card.print-active {
+    display: block !important;
+    border: 2px solid #000000;
+    break-inside: avoid;
+  }
+}

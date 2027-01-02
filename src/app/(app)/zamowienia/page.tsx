@@ -1,7 +1,7 @@
-import { ClipboardList } from "lucide-react";
-import { EmptyState } from "@/components/empty-state";
+import { OrdersBoard } from "@/components/orders-board";
 import { RoleNotice } from "@/components/role-notice";
 import { requireSessionProfile } from "@/lib/auth";
+import { loadOrders, loadWarehouseItems } from "@/lib/data";
 
 export default async function OrdersPage() {
   const session = await requireSessionProfile();
@@ -10,18 +10,21 @@ export default async function OrdersPage() {
     return null;
   }
 
+  const [orders, stock] = await Promise.all([loadOrders(), loadWarehouseItems()]);
+
   return (
     <>
       <h1 className="mb-4 text-3xl font-black">Bieżące zamówienia</h1>
       <RoleNotice
         role={session.profile.role}
-        managerText="W kolejnym etapie dodasz, edytujesz i usuniesz zamówienia oraz zmienisz ich status."
-        workerText="W kolejnym etapie zobaczysz zamówienia i oznaczysz pozycje jako wykonane."
+        managerText="Dodajesz, edytujesz i duplikujesz zamówienia. Drukujesz kartę na halę."
+        workerText="Odhaczasz pozycje, zdejmujesz towar z magazynu i oznaczasz zamówienie jako GOTOWE."
       />
-      <EmptyState
-        icon={ClipboardList}
-        title="Brak bieżących zamówień"
-        description="Lista zamówień pojawi się tutaj po uruchomieniu obsługi zamówień. Na razie ekran jest gotowy pod dalszą pracę."
+      <OrdersBoard
+        role={session.profile.role}
+        orders={orders.data}
+        stock={stock.data}
+        loadError={orders.error ?? stock.error}
       />
     </>
   );

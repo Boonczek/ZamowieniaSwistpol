@@ -1,7 +1,7 @@
-import { Warehouse } from "lucide-react";
-import { EmptyState } from "@/components/empty-state";
+import { WarehouseBoard } from "@/components/warehouse-board";
 import { RoleNotice } from "@/components/role-notice";
 import { requireSessionProfile } from "@/lib/auth";
+import { loadWarehouseItems } from "@/lib/data";
 
 export default async function WarehousePage() {
   const session = await requireSessionProfile();
@@ -10,18 +10,21 @@ export default async function WarehousePage() {
     return null;
   }
 
+  const stock = await loadWarehouseItems();
+
   return (
     <>
       <h1 className="mb-4 text-3xl font-black">Stan magazynowy</h1>
       <RoleNotice
         role={session.profile.role}
-        managerText="W kolejnym etapie dodasz i poprawisz pozycje magazynowe."
-        workerText="W kolejnym etapie zmienisz stan przyciskami +1 i −1."
+        managerText="Poprawiasz kartotekę, pilnujesz braków i pobierasz stan do CSV."
+        workerText="Zmieniasz stan przyciskami −5, −1, +1, +5 albo wpisujesz dokładną ilość."
       />
-      <EmptyState
-        icon={Warehouse}
-        title="Magazyn jest pusty"
-        description="Stan magazynowy pojawi się tutaj po uruchomieniu kartoteki. Na razie ekran jest gotowy pod dalszą pracę."
+      <WarehouseBoard
+        key={stock.data.map((item) => `${item.id}:${item.quantity}:${item.min_threshold}`).join("|")}
+        role={session.profile.role}
+        items={stock.data}
+        loadError={stock.error}
       />
     </>
   );

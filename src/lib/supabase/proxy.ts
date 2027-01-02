@@ -6,7 +6,15 @@ const LOGIN_PATH = "/login";
 const HOME_PATH = "/zamowienia";
 
 function isPublicPath(pathname: string): boolean {
-  return pathname === LOGIN_PATH;
+  return (
+    pathname === LOGIN_PATH ||
+    pathname === "/manifest.webmanifest" ||
+    pathname === "/manifest.json" ||
+    pathname === "/icon.svg" ||
+    pathname === "/icon-192.png" ||
+    pathname === "/icon-512.png" ||
+    pathname === "/apple-touch-icon.png"
+  );
 }
 
 function redirectWithCookies(
